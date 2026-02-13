@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Invitation 💘</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffe6eb;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 18px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      max-width: 360px;
+      width: 90%;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .final {
+      font-size: 22px;
+      color: #ff4d6d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts -->
+  <script>
+    for (let i = 0; i < 40; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (14 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Question Card -->
+  <div class="card" id="question">
+    <h1>Hey Koosa 💖</h1>
+    <p>Will you be my Valentine this year? 💌</p>
+    <button onclick="accept()">Yes 💕</button>
+    <button onclick="accept()">Obviously yes 😏<br>(you thought no would be an option??)</button>
+  </div>
+
+  <!-- Final Message -->
+  <div class="card hidden" id="answer">
+    <h1>YAYYYY 💘</h1>
+    <p class="final">
+      I knew it 😌❤️<br><br>
+      Thank you for being my Valentine, Koosa 💑✨<br>
+      I can’t wait to make memories with you 💕
+    </p>
+  </div>
+
+  <script>
+    function accept() {
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById("answer").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
